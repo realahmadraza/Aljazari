@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.338
+Hello everyone! Today, we'll learn about JavaScript, one of the world's most popular programming languages.
+
+2
+00:00:08.338 --> 00:00:21.979
+JavaScript is responsible for the interactivity you see on modern websites. While HTML creates the structure and CSS adds styling, JavaScript makes web pages dynamic and responsive.
+
+3
+00:00:21.979 --> 00:00:35.357
+Imagine clicking a button that opens a menu, submitting a form that checks your input instantly, or seeing new content appear without refreshing the page. These are common tasks powered by JavaScript.
+
+4
+00:00:35.357 --> 00:00:43.431
+Let's start with variables. A variable stores information for later use. For example:
+
+5
+00:00:43.431 --> 00:00:50.497
+Here, the variable `message` stores text, and `console.log()` displays it in the browser console.
+
+6
+00:00:50.497 --> 00:01:06.538
+Next are conditional statements. An if statement allows your program to make decisions. For example, if a user's age is 18 or above, the program can display 'Access Granted'; otherwise, it can display 'Access Denied'.
+
+7
+00:01:06.538 --> 00:01:20.564
+Functions help organize code into reusable blocks. Instead of writing the same code repeatedly, create a function once and call it whenever needed. This keeps programs clean and easier to maintain.
+
+8
+00:01:20.564 --> 00:01:32.958
+Loops are another important feature. They allow you to repeat a task efficiently. Instead of writing ten print statements, a loop can print numbers from 1 to 10 automatically.
+
+9
+00:01:32.958 --> 00:01:50.752
+JavaScript is also used beyond the browser. Developers use Node.js for backend development and frameworks like React, Angular, and Vue to build powerful web applications. It is also used for mobile apps, desktop software, and games.
+
+10
+00:01:50.752 --> 00:02:10.442
+To become confident in JavaScript, practice variables, data types, operators, conditions, loops, functions, arrays, and objects. Build small projects such as a calculator, to-do list, or quiz application. Consistent practice is the key to becoming a skilled developer.
+
+11
+00:02:10.442 --> 00:02:13.812
+Thank you for listening, and happy coding!

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block style %}
+{% set n = bars|length %}
+.chart { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: {{ 26 if n <= 6 else 16 }}px; }
+.row { display: flex; align-items: center; gap: 24px; }
+.label { flex: 0 0 27%; text-align: right; font-size: {{ 29 if n <= 6 else 24 }}px; color: var(--muted); font-weight: 600; }
+.track { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; height: {{ 54 if n <= 6 else 40 }}px; overflow: hidden; }
+.bar {
+  height: 100%; border-radius: 12px 0 0 12px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 18px;
+  color: var(--panel); font-weight: 800; font-size: {{ 26 if n <= 6 else 21 }}px;
+  min-width: 70px;
+}
+{% endblock %}
+{% block body %}
+<div class="stage">
+  <div class="kicker">Data</div>
+  <div class="title" style="font-size:48px;">{{ title }}</div>
+  <div class="chart">
+    {% for b in bars %}
+    <div class="row">
+      <div class="label">{{ b.label }}</div>
+      <div class="track"><div class="bar" style="width: {{ b.pct }}%;">{{ b.value|round(1) if b.value % 1 else b.value|int }}</div></div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

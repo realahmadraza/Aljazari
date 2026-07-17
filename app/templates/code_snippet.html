@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block style %}
+.code-panel {
+  flex: 1; background: var(--code-bg); border: 1px solid var(--border);
+  border-radius: 18px; padding: 8px 0 30px 0; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.code-bar { display: flex; align-items: center; gap: 12px; padding: 18px 30px; }
+.dot { width: 20px; height: 20px; border-radius: 50%; opacity: .9; }
+.lang {
+  margin-left: auto; color: var(--accent2); font-size: 24px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 3px;
+}
+pre {
+  flex: 1; overflow: hidden; padding: 10px 40px;
+  color: var(--code-text);
+  font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  font-size: 30px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+}
+{% endblock %}
+{% block body %}
+<div class="stage">
+  <div class="kicker">Code</div>
+  <div class="title" style="font-size:46px;">{{ title }}</div>
+  <div class="code-panel">
+    <div class="code-bar">
+      <span class="dot" style="background:#ef4444"></span>
+      <span class="dot" style="background:#f59e0b"></span>
+      <span class="dot" style="background:#10b981"></span>
+      {% if language %}<span class="lang">{{ language }}</span>{% endif %}
+    </div>
+    <pre>{{ code }}</pre>
+  </div>
+</div>
+{% endblock %}

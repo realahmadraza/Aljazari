@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block style %}
+{% set n = steps|length %}
+.steps { display: flex; flex-direction: column; justify-content: center; flex: 1; gap: {{ 30 if n <= 5 else 18 }}px; }
+.step { display: flex; align-items: center; gap: 30px; }
+.num {
+  flex: 0 0 auto; width: {{ 76 if n <= 5 else 62 }}px; height: {{ 76 if n <= 5 else 62 }}px;
+  border-radius: 50%; background: var(--accent); color: var(--panel);
+  display: flex; align-items: center; justify-content: center;
+  font-size: {{ 38 if n <= 5 else 30 }}px; font-weight: 800;
+}
+.step-text {
+  flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: {{ 22 if n <= 5 else 14 }}px 30px; font-size: {{ 32 if n <= 5 else 26 }}px;
+}
+{% endblock %}
+{% block body %}
+<div class="stage">
+  <div class="kicker">Step by step</div>
+  <div class="title" style="font-size:48px;">{{ title }}</div>
+  <div class="steps">
+    {% for step in steps %}
+    <div class="step">
+      <div class="num">{{ loop.index }}</div>
+      <div class="step-text">{{ step }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg: {{ t.bg }}; --bg2: {{ t.bg2 }};
+  --panel: {{ t.panel }}; --panel2: {{ t.panel2 }};
+  --accent: {{ t.accent }}; --accent2: {{ t.accent2 }};
+  --text: {{ t.text }}; --muted: {{ t.muted }}; --border: {{ t.border }};
+  --code-bg: {{ t.code_bg }}; --code-text: {{ t.code_text }};
+  --dur: {{ duration }}s;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: {{ vw }}px; height: {{ vh }}px; overflow: hidden; }
+body {
+  background: linear-gradient(135deg, var(--bg), var(--bg2));
+  color: var(--text);
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  display: flex; align-items: center; justify-content: center;
+}
+.stage { width: 89.6%; height: 83.3%; display: flex; flex-direction: column; }
+.kicker {
+  color: var(--accent); font-size: 26px; font-weight: 700;
+  letter-spacing: 5px; text-transform: uppercase; margin-bottom: 18px;
+}
+.title { font-size: 60px; font-weight: 700; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 130px; height: 7px; background: var(--accent); border-radius: 4px; margin: 22px 0; }
+.desc { font-size: 33px; color: var(--muted); line-height: 1.55; }
+.panel {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 22px; padding: 34px 42px;
+}
+{% block style %}{% endblock %}
+</style>
+</head>
+<body>
+{% block body %}{% endblock %}
+</body>
+</html>

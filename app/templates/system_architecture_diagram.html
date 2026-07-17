@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block style %}
+{% set n = components|length %}
+.arch { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.comp {
+  width: 66%; background: var(--panel); border: 2px solid var(--border);
+  border-radius: 16px; padding: {{ 24 if n <= 4 else 15 }}px 34px;
+  display: flex; align-items: center; gap: 26px;
+  font-size: {{ 33 if n <= 4 else (27 if n <= 6 else 23) }}px; font-weight: 600;
+}
+.chip {
+  flex: 0 0 auto; width: 18px; height: {{ 44 if n <= 5 else 34 }}px;
+  border-radius: 5px; background: var(--accent);
+}
+.link { display: flex; flex-direction: column; align-items: center; color: var(--accent2); padding: 2px 0; }
+.link .bar-v { width: 4px; height: {{ 22 if n <= 5 else 12 }}px; background: var(--accent2); }
+.link .head { font-size: {{ 26 if n <= 5 else 20 }}px; line-height: .7; }
+{% endblock %}
+{% block body %}
+<div class="stage">
+  <div class="kicker">Architecture</div>
+  <div class="title" style="font-size:48px;">{{ title }}</div>
+  <div class="arch">
+    {% for c in components %}
+    <div class="comp"><span class="chip"></span>{{ c }}</div>
+    {% if not loop.last %}<div class="link"><div class="bar-v"></div><div class="head">&#9660;</div></div>{% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.394
+Hello everyone! Today, we will learn about load balancing, one of the most important concepts in networking and cloud computing.
+
+2
+00:00:09.394 --> 00:00:27.835
+Imagine a busy supermarket with only one checkout counter. As more customers arrive, the queue becomes longer, and service slows down. Now imagine opening several checkout counters and assigning customers evenly across them. Everyone gets served faster.
+
+3
+00:00:27.835 --> 00:00:43.925
+This is exactly how load balancing works. A load balancer is a system that distributes incoming requests across multiple servers. Instead of allowing one server to handle all requests, traffic is shared among several servers.
+
+4
+00:00:43.925 --> 00:01:08.991
+This improves speed, reliability, and availability. For example, during an online shopping festival, millions of users may visit an e-commerce website simultaneously. Without load balancing, a single server could become overloaded and crash. With a load balancer, requests are distributed among multiple servers so that no single server becomes a bottleneck.
+
+5
+00:01:08.991 --> 00:01:27.072
+There are several common algorithms. Round Robin sends requests to each server one after another. Least Connections forwards requests to the server with the fewest active users. Weighted Round Robin gives more traffic to powerful servers with greater capacity.
+
+6
+00:01:27.072 --> 00:01:34.978
+Modern cloud load balancers also monitor server health and automatically stop sending traffic to failed servers.
+
+7
+00:01:34.978 --> 00:01:49.939
+The major benefits of load balancing include high availability, better performance, improved scalability, and fault tolerance. If one server fails, healthy servers continue serving users with little or no interruption.
+
+8
+00:01:49.939 --> 00:02:06.797
+Popular load balancing solutions include NGINX, HAProxy, AWS Elastic Load Balancer, Google Cloud Load Balancing, and Azure Load Balancer. These technologies are widely used by modern web applications and cloud platforms.
+
+9
+00:02:06.797 --> 00:02:24.975
+In summary, load balancing ensures applications remain fast, scalable, and reliable even when thousands or millions of users access them at the same time. Understanding this concept is essential for every backend developer, DevOps engineer, and cloud professional.
+
+10
+00:02:24.975 --> 00:02:28.321
+Thank you for listening, and happy learning!

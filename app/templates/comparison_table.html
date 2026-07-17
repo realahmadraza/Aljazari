@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block style %}
+{% set n = rows|length %}
+.wrap { flex: 1; display: flex; align-items: center; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); }
+th {
+  background: var(--accent); color: var(--panel); text-align: left;
+  padding: {{ 22 if n <= 5 else 15 }}px 30px; font-size: {{ 32 if n <= 5 else 27 }}px;
+}
+td {
+  background: var(--panel); border-top: 1px solid var(--border);
+  padding: {{ 20 if n <= 5 else 13 }}px 30px; font-size: {{ 29 if n <= 5 else 24 }}px;
+}
+tr:nth-child(even) td { background: var(--panel2); }
+td:first-child { font-weight: 700; color: var(--accent2); }
+{% endblock %}
+{% block body %}
+<div class="stage">
+  <div class="kicker">Comparison</div>
+  <div class="title" style="font-size:48px;">{{ title }}</div>
+  <div class="wrap">
+    <table>
+      <thead><tr>{% for col in columns %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

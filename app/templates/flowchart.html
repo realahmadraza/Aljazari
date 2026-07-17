@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block style %}
+{% set n = steps|length %}
+.flow { display: flex; flex-direction: column; align-items: center; flex: 1; justify-content: center; gap: 0; }
+.node {
+  width: 74%; background: var(--panel); border: 2px solid var(--border);
+  border-left: 10px solid var(--accent); border-radius: 16px;
+  padding: {{ 26 if n <= 4 else 16 }}px 36px;
+  font-size: {{ 34 if n <= 4 else (28 if n <= 6 else 24) }}px; font-weight: 600;
+}
+.arrow { color: var(--accent); font-size: {{ 40 if n <= 5 else 30 }}px; line-height: 1.1; padding: 4px 0; }
+{% endblock %}
+{% block body %}
+<div class="stage">
+  <div class="kicker">Process</div>
+  <div class="title" style="font-size:48px;">{{ title }}</div>
+  <div class="flow">
+    {% for step in steps %}
+    <div class="node">{{ step }}</div>
+    {% if not loop.last %}<div class="arrow">&#8595;</div>{% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg: {{ t.bg }}; --bg2: {{ t.bg2 }}; --panel: {{ t.panel }};
+  --accent: {{ t.accent }}; --accent2: {{ t.accent2 }};
+  --text: {{ t.text }}; --muted: {{ t.muted }}; --border: {{ t.border }};
+  --dur: {{ duration }}s;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: {{ vw }}px; height: {{ vh }}px; overflow: hidden; }
+body {
+  position: relative;
+  background: linear-gradient(135deg, var(--bg), var(--bg2));
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text);
+}
+/* Continuity: previous chunk's last frame as a fading backdrop */
+.history { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .32; }
+.veil { position: absolute; inset: 0; background: linear-gradient(160deg, transparent 30%, var(--bg) 96%); }
+
+/* Slow full-scene drift so even sparse styles never look frozen */
+.fx {
+  position: absolute; inset: -4%;
+  animation: scenedrift 26s ease-in-out infinite alternate;
+}
+@keyframes scenedrift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(1.6%, -1.2%) scale(1.05); }
+}
+
+.caption {
+  position: absolute; left: 90px; bottom: 90px; max-width: 62%;
+  font-size: 54px; font-weight: 700; line-height: 1.2;
+  padding: 26px 40px; border-left: 10px solid var(--accent);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border-radius: 0 18px 18px 0;
+  animation: capin 1.4s ease-out both;
+}
+@keyframes capin {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+{% if style == '2d_minimal' %}
+.shape {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--accent), transparent 72%);
+  opacity: .5; filter: blur(1.5px);
+  animation: drift var(--sdur) ease-in-out var(--sdelay) infinite alternate;
+}
+.shape.alt { background: radial-gradient(circle at 34% 30%, var(--accent2), transparent 72%); }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(120px, -90px) scale(1.25); }
+}
+
+{% elif style == 'particle' %}
+.shape {
+  position: absolute; border-radius: 50%; background: var(--accent2); opacity: 0;
+  animation: rise var(--sdur) linear var(--sdelay) infinite;
+}
+.shape.alt { background: var(--accent); }
+@keyframes rise {
+  0%   { opacity: 0; transform: translateY(140px) scale(.6); }
+  12%  { opacity: .85; }
+  85%  { opacity: .5; }
+  100% { opacity: 0; transform: translateY(-880px) scale(1.15); }
+}
+
+{% elif style == '3d_realistic' %}
+.scene3d { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 1400px; }
+.cube { position: relative; width: 360px; height: 360px; transform-style: preserve-3d; animation: spin 12s linear infinite; }
+.face {
+  position: absolute; inset: 0; border: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: inset 0 0 90px color-mix(in srgb, var(--accent2) 25%, transparent);
+}
+.face:nth-child(1) { transform: rotateY(0deg)   translateZ(180px); }
+.face:nth-child(2) { transform: rotateY(90deg)  translateZ(180px); }
+.face:nth-child(3) { transform: rotateY(180deg) translateZ(180px); }
+.face:nth-child(4) { transform: rotateY(270deg) translateZ(180px); }
+.face:nth-child(5) { transform: rotateX(90deg)  translateZ(180px); }
+.face:nth-child(6) { transform: rotateX(-90deg) translateZ(180px); }
+@keyframes spin { from { transform: rotateX(-18deg) rotateY(0deg); } to { transform: rotateX(-18deg) rotateY(360deg); } }
+
+{% elif style == 'whiteboard' %}
+svg.board { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stroke {
+  fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round;
+  stroke-dasharray: 2400; stroke-dashoffset: 2400;
+  animation: draw calc(var(--dur) * 0.8) ease-out forwards;
+}
+.stroke.s2 { stroke: var(--accent2); animation-delay: calc(var(--dur) * 0.15); }
+.stroke.s3 { stroke: var(--muted); stroke-width: 5; animation-delay: calc(var(--dur) * 0.3); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+{% elif style == 'infographic_motion' %}
+.bars { position: absolute; right: 140px; bottom: 200px; display: flex; align-items: flex-end; gap: 34px; height: 480px; }
+.vbar {
+  width: 86px; border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, var(--accent2), var(--accent));
+  animation: grow var(--sdur) ease-in-out var(--sdelay) infinite alternate;
+  transform-origin: bottom;
+}
+@keyframes grow { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.ring {
+  position: absolute; left: 160px; top: 130px; width: 340px; height: 340px;
+  border-radius: 50%; border: 22px solid var(--border);
+  border-top-color: var(--accent); border-right-color: var(--accent);
+  animation: turn 6s linear infinite;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+{% endif %}
+</style>
+</head>
+<body>
+{% if history_uri %}<img class="history" src="{{ history_uri }}"><div class="veil"></div>{% endif %}
+<div class="fx">
+{% if style == 'whiteboard' %}
+  <svg class="board" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <path class="stroke"    d="M 140 820 C 420 600, 700 980, 980 720 S 1500 500, 1780 640"/>
+    <path class="stroke s2" d="M 200 260 C 520 120, 900 380, 1240 220 S 1660 180, 1760 300"/>
+    <path class="stroke s3" d="M 320 540 C 640 460, 980 620, 1320 480"/>
+  </svg>
+{% elif style == '3d_realistic' %}
+  <div class="scene3d">
+    <div class="cube">
+      <div class="face"></div><div class="face"></div><div class="face"></div>
+      <div class="face"></div><div class="face"></div><div class="face"></div>
+    </div>
+  </div>
+{% else %}
+  {% if style in ('2d_minimal', 'particle') %}
+  {% for s in shapes %}
+  <div class="shape{{ ' alt' if s.alt }}"
+       style="position: absolute; left: {{ s.left }}%; top: {{ s.top }}%; width: {{ s.size }}px; height: {{ s.size }}px;
+              --sdur: {{ s.dur }}s; --sdelay: -{{ s.delay }}s;"></div>
+  {% endfor %}
+  {% endif %}
+  {% if style == 'infographic_motion' %}
+  <div class="ring"></div>
+  <div class="bars">
+    <div class="vbar" style="height: 62%; --sdur: 3.6s; --sdelay: -0.4s;"></div>
+    <div class="vbar" style="height: 88%; --sdur: 4.4s; --sdelay: -1.2s;"></div>
+    <div class="vbar" style="height: 47%; --sdur: 3.1s; --sdelay: -2.0s;"></div>
+    <div class="vbar" style="height: 100%; --sdur: 5.0s; --sdelay: -0.8s;"></div>
+    <div class="vbar" style="height: 71%; --sdur: 3.9s; --sdelay: -1.6s;"></div>
+  </div>
+  {% endif %}
+{% endif %}
+</div>
+{% if caption %}<div class="caption">{{ caption }}</div>{% endif %}
+</body>
+</html>

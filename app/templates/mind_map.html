@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block style %}
+.map { position: relative; flex: 1; }
+.center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: var(--accent); color: var(--panel); font-weight: 800; font-size: 36px;
+  padding: 30px 46px; border-radius: 999px; max-width: 480px; text-align: center;
+  z-index: 3;
+}
+.branch {
+  position: absolute; transform: translate(-50%, -50%);
+  background: var(--panel); border: 2px solid var(--accent2); color: var(--text);
+  font-size: 26px; font-weight: 600; padding: 18px 28px; border-radius: 16px;
+  max-width: 380px; text-align: center; z-index: 2;
+}
+.line {
+  position: absolute; left: 50%; top: 50%; height: 4px;
+  background: var(--border); transform-origin: 0 50%; z-index: 1;
+}
+{% endblock %}
+{% block body %}
+<div class="stage">
+  <div class="kicker">Mind map</div>
+  <div class="title" style="font-size:44px;">{{ title }}</div>
+  <div class="map">
+    {% for b in branches %}
+    <div class="line" style="width: {{ b.len }}px; transform: rotate({{ b.angle }}deg);"></div>
+    {% endfor %}
+    {% for b in branches %}
+    <div class="branch" style="left: {{ b.x }}px; top: {{ b.y }}px;">{{ b.label }}</div>
+    {% endfor %}
+    <div class="center">{{ center }}</div>
+  </div>
+</div>
+{% endblock %}

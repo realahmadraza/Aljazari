@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block style %}
+{% set n = events|length %}
+.tl { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: {{ 28 if n <= 5 else 16 }}px; padding-left: 56px; }
+.tl::before {
+  content: ""; position: absolute; left: 20px; top: 4%; bottom: 4%;
+  width: 6px; border-radius: 3px; background: var(--accent);
+}
+.event { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: {{ 20 if n <= 5 else 13 }}px 28px; font-size: {{ 31 if n <= 5 else 25 }}px; }
+.event::before {
+  content: ""; position: absolute; left: -46px; top: 50%; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent2); border: 5px solid var(--bg);
+}
+{% endblock %}
+{% block body %}
+<div class="stage">
+  <div class="kicker">Timeline</div>
+  <div class="title" style="font-size:48px;">{{ title }}</div>
+  <div class="tl">
+    {% for event in events %}
+    <div class="event">{{ event }}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

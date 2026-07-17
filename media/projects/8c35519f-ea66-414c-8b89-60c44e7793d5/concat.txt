@@ -1,0 +1,7 @@
+file 'C:/Users/ak593/aljazari/media/projects/8c35519f-ea66-414c-8b89-60c44e7793d5/chunks/chunk_001/segment.mp4'
+file 'C:/Users/ak593/aljazari/media/projects/8c35519f-ea66-414c-8b89-60c44e7793d5/chunks/chunk_002/segment.mp4'
+file 'C:/Users/ak593/aljazari/media/projects/8c35519f-ea66-414c-8b89-60c44e7793d5/chunks/chunk_003/segment.mp4'
+file 'C:/Users/ak593/aljazari/media/projects/8c35519f-ea66-414c-8b89-60c44e7793d5/chunks/chunk_004/segment.mp4'
+file 'C:/Users/ak593/aljazari/media/projects/8c35519f-ea66-414c-8b89-60c44e7793d5/chunks/chunk_005/segment.mp4'
+file 'C:/Users/ak593/aljazari/media/projects/8c35519f-ea66-414c-8b89-60c44e7793d5/chunks/chunk_006/segment.mp4'
+file 'C:/Users/ak593/aljazari/media/projects/8c35519f-ea66-414c-8b89-60c44e7793d5/chunks/chunk_007/segment.mp4'
